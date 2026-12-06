@@ -33,25 +33,18 @@ const About = () => {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
+
             <p>
-              Hello! I&apos;m <span className="highlight">{personalInfo.name}</span>, a
-              Full Stack Developer based in <span className="highlight">{personalInfo.location}</span>.
-              I enjoy creating things that live on the internet, whether that
-              be websites, applications, or anything in between.
+              Hello! I'm <span className="highlight">{personalInfo.name}</span>, a Full Stack
+              Developer based in <span className="highlight">{personalInfo.location}</span>.
+              I build functional, user-friendly web applications — from responsive React
+              interfaces to scalable Node.js and Express backends.
             </p>
+
             <p>
-              My interest in web development started back when I decided to try
-              editing custom Tumblr themes — turns out hacking together a custom
-              reblog button taught me a lot about HTML &amp; CSS! Fast-forward to
-              today, and I&apos;ve had the privilege of working at a startup, an
-              agency, and a large corporation.
-            </p>
-            <p>
-              My main focus these days is building accessible, human-friendly
-              products at <span className="highlight">Tech Company Inc</span>. I
-              also recently launched a{" "}
-              <span className="highlight">course</span> that covers everything
-              you need to build a web app with the MERN stack.
+              Over the past year I've shipped real-world features with cross-functional
+              teams and built personal projects covering authentication, APIs, databases,
+              and deployment. I'm always looking for the next thing to build and learn.
             </p>
 
             <p className="about-tech-title">

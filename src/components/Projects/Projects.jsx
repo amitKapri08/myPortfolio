@@ -37,9 +37,13 @@ const Projects = () => {
             >
               {/* Project Image / Placeholder */}
               <div className="featured-image">
-                <div className="featured-image-placeholder">
-                  <span>{project.title.charAt(0)}</span>
-                </div>
+                {project.image ? (
+                  <img src={project.image} alt={`${project.title} preview`} loading="lazy" />
+                ) : (
+                  <div className="featured-image-placeholder">
+                    <span>{project.title.charAt(0)}</span>
+                  </div>
+                )}
               </div>
 
               {/* Project Info */}

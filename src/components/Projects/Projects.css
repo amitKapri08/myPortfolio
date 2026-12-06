@@ -30,6 +30,13 @@
   overflow: hidden;
 }
 
+.featured-image img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
 .featured-image-placeholder {
   width: 100%;
   aspect-ratio: 16 / 10;

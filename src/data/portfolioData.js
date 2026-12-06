@@ -2,6 +2,10 @@
 // PORTFOLIO DATA — Edit this file to customize
 // =============================================
 
+import lpoLocumPreview from "../assets/images/LPOLocum-preview.png";
+import pricemarketPreview from "../assets/images/pricemarket-preview.png";
+import surveyBuilderPreview from "../assets/images/surveyBuilder-preview.png";
+
 export const personalInfo = {
   name: "Amit Kapri",
   taglines: [
@@ -60,14 +64,14 @@ export const skills = {
 export const projects = [
   {
     id: 1,
-    title: "LPO Locum",
+    title: "LPO Locum - Give me a break",
     description:
       "Developed a full-stack job booking platform connecting LPOs and contractors, featuring real-time communication, secure Stripe payments, availability management, and location-based job discovery.",
     tags: ["React", "Node.js", "MongoDB", "Stripe", "Redux"],
     // github: "https://github.com/yourusername/project1",
     live: "https://www.givemeabreak.com.au/",
     featured: true,
-    // image: null, // Add image URL if available
+    image: lpoLocumPreview,
   },
   {
     id: 2,
@@ -78,7 +82,18 @@ export const projects = [
     // github: "https://github.com/yourusername/project2",
     live: "https://staging.pricemarket.com",
     featured: true,
-    image: null,
+    image: pricemarketPreview,
+  },
+  {
+    id: 3,
+    title: "SurveyHub",
+    description:
+      "Designed and developed a full-stack survey builder that allows users to create and publish surveys, collect anonymous responses, and explore response analytics. Includes secure authentication, dynamic question types, survey management, and a responsive interface.",
+    tags: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma"],
+    github: "https://github.com/amitKapri08/Online-Survey-Builder",
+    live: "https://online-survey-builder-alpha.vercel.app", // Add your deployed URL when available
+    featured: true,
+    image: surveyBuilderPreview,
   },
   // {
   //   id: 3,
