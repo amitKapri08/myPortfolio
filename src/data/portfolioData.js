@@ -80,7 +80,7 @@ export const projects = [
       "Developed a full-stack classifieds marketplace for vehicles and real estate, featuring advanced search, real-time chat, secure image uploads, geolocation, and multilingual support.",
     tags: ["React", "Socket.io", "Express", "JWT", "MongoDB"],
     // github: "https://github.com/yourusername/project2",
-    live: "https://staging.pricemarket.com",
+    live: "https://staging.pricemarket.net",
     featured: true,
     image: pricemarketPreview,
   },
