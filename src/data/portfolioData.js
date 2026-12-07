@@ -5,9 +5,11 @@
 import lpoLocumPreview from "../assets/images/LPOLocum-preview.png";
 import pricemarketPreview from "../assets/images/pricemarket-preview.png";
 import surveyBuilderPreview from "../assets/images/surveyBuilder-preview.png";
+import profilePic from "../assets/images/profile.jpg";
 
 export const personalInfo = {
   name: "Amit Kapri",
+  avatar: profilePic,
   taglines: [
     "Full Stack Developer",
     "React Enthusiast",

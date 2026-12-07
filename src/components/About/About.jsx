@@ -68,9 +68,17 @@ const About = () => {
             transition={{ duration: 0.5, delay: 0.4 }}
           >
             <div className="about-avatar">
-              <div className="avatar-initials">
-                {personalInfo.name.split(" ").map((n) => n[0]).join("")}
-              </div>
+              {personalInfo.avatar ? (
+                <img
+                  src={personalInfo.avatar}
+                  alt={`${personalInfo.name} portrait`}
+                  className="about-avatar-img"
+                />
+              ) : (
+                <div className="avatar-initials">
+                  {personalInfo.name.split(" ").map((n) => n[0]).join("")}
+                </div>
+              )}
             </div>
             <div className="avatar-border" />
           </motion.div>

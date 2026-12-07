@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 import { motion, useInView } from "framer-motion";
 import {
   FiMail,
@@ -12,21 +13,50 @@ import {
 import { personalInfo } from "../../data/portfolioData";
 import "./Contact.css";
 
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
 const Contact = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
 
-  const handleChange = (e) =>
+  const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    if (status !== "idle") setStatus("idle");
+  };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Wire up EmailJS or backend here
-    setSent(true);
-    setTimeout(() => setSent(false), 4000);
-    setForm({ name: "", email: "", message: "" });
+
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+      console.error("EmailJS is not configured. Add the VITE_EMAILJS_* values to .env.local");
+      setStatus("error");
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        {
+          from_name: form.name,
+          from_email: form.email,
+          reply_to: form.email,
+          to_email: personalInfo.email,
+          message: form.message,
+        },
+        { publicKey: PUBLIC_KEY }
+      );
+      setStatus("sent");
+      setForm({ name: "", email: "", message: "" });
+    } catch (error) {
+      console.error("EmailJS send failed:", error);
+      setStatus("error");
+    }
   };
 
   return (
@@ -130,15 +160,34 @@ const Contact = () => {
                 required
               />
             </div>
-            <button type="submit" className="submit-btn">
-              {sent ? (
-                "Message Sent! 🎉"
+            <button
+              type="submit"
+              className="submit-btn"
+              disabled={status === "sending"}
+            >
+              {status === "sending" ? (
+                "Sending…"
+              ) : status === "sent" ? (
+                "Message Sent!"
               ) : (
                 <>
                   Send Message <FiSend />
                 </>
               )}
             </button>
+
+            {status === "sent" && (
+              <p className="form-status form-status-success" role="status">
+                Thanks! Your message has been sent. I&apos;ll get back to you soon.
+              </p>
+            )}
+
+            {status === "error" && (
+              <p className="form-status form-status-error" role="alert">
+                Something went wrong. Please email me directly at{" "}
+                <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>.
+              </p>
+            )}
           </motion.form>
         </div>
       </div>
